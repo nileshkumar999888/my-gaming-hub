@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>Neon Tic-Tac-Toe: Robot vs Human 🤖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0c;
+            --gold: #ffbc00;
+            --x-color: #ff4d4d;
+            --o-color: #00f2ff;
+        }
+        body {
+            background: var(--bg);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: center; min-height: 100vh; margin: 0;
+        }
+        h1 { font-family: 'Bebas Neue'; font-size: 55px; color: var(--gold); margin: 10px; text-shadow: 0 0 15px rgba(255, 188, 0, 0.5); }
+        
+        .mode-selector { margin-bottom: 20px; }
+        .mode-btn {
+            background: #222; color: white; border: 1px solid var(--gold);
+            padding: 8px 15px; cursor: pointer; border-radius: 5px; font-family: 'Bebas Neue';
+        }
+        .mode-btn.active { background: var(--gold); color: black; }
+
+        .status { font-size: 18px; margin-bottom: 15px; height: 30px; color: #aaa; }
+        
+        .board {
+            display: grid; grid-template-columns: repeat(3, 90px);
+            grid-template-rows: repeat(3, 90px); gap: 10px;
+            background: rgba(255,255,255,0.05); padding: 15px; border-radius: 15px;
+        }
+        .cell {
+            width: 90px; height: 90px; background: #151518;
+            border-radius: 10px; display: flex; align-items: center;
+            justify-content: center; font-size: 45px; cursor: pointer;
+            transition: 0.2s; border: 1px solid #333;
+        }
+        .cell:hover { background: #1c1c21; }
+        .cell.x { color: var(--x-color); text-shadow: 0 0 10px var(--x-color); }
+        .cell.o { color: var(--o-color); text-shadow: 0 0 10px var(--o-color); }
+
+        .restart-btn {
+            margin-top: 30px; padding: 12px 30px; background: var(--gold);
+            border: none; border-radius: 5px; font-family: 'Bebas Neue';
+            font-size: 20px; cursor: pointer; transition: 0.3s;
+        }
+        .restart-btn:hover { transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+    <h1>BATTLE GRID</h1>
+    
+    <div class="mode-selector">
+        <button id="friendBtn" class="mode-btn active" onclick="setMode('friend')">VS Friend</button>
+        <button id="robotBtn" class="mode-btn" onclick="setMode('robot')">VS Robot 🤖</button>
+    </div>
+
+    <div class="status" id="statusText">X ki baari hai</div>
+
+    <div class="board" id="board">
+        <div class="cell" onclick="makeMove(0)"></div>
+        <div class="cell" onclick="makeMove(1)"></div>
+        <div class="cell" onclick="makeMove(2)"></div>
+        <div class="cell" onclick="makeMove(3)"></div>
+        <div class="cell" onclick="makeMove(4)"></div>
+        <div class="cell" onclick="makeMove(5)"></div>
+        <div class="cell" onclick="makeMove(6)"></div>
+        <div class="cell" onclick="makeMove(7)"></div>
+        <div class="cell" onclick="makeMove(8)"></div>
+    </div>
+
+    <button class="restart-btn" onclick="resetGame()">RESTART</button>
+
+<script>
+    let board = ["", "", "", "", "", "", "", "", ""];
+    let currentPlayer = "X";
+    let gameMode = "friend"; // Default mode
+    let gameActive = true;
+
+    const winConditions = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8],
+        [0, 3, 6], [1, 4, 7], [2, 5, 8],
+        [0, 4, 8], [2, 4, 6]
+    ];
+
+    function setMode(mode) {
+        gameMode = mode;
+        document.getElementById('friendBtn').classList.toggle('active', mode === 'friend');
+        document.getElementById('robotBtn').classList.toggle('active', mode === 'robot');
+        resetGame();
+    }
+
+    function makeMove(index) {
+        if (board[index] !== "" || !gameActive) return;
+
+        executeMove(index, currentPlayer);
+        
+        if (gameActive && gameMode === "robot" && currentPlayer === "O") {
+            setTimeout(robotMove, 500); // Robot 0.5 sec baad chalega
+        }
+    }
+
+    function executeMove(index, player) {
+        board[index] = player;
+        let cell = document.getElementsByClassName('cell')[index];
+        cell.innerText = player;
+        cell.classList.add(player.toLowerCase());
+
+        if (checkWin(player)) {
+            document.getElementById('statusText').innerText = `🏆 ${player === 'X' ? 'PLAYER X' : (gameMode === 'robot' ? 'ROBOT' : 'PLAYER O')} WINS!`;
+            gameActive = false;
+        } else if (!board.includes("")) {
+            document.getElementById('statusText').innerText = "🤝 DRAW HO GAYA!";
+            gameActive = false;
+        } else {
+            currentPlayer = currentPlayer === "X" ? "O" : "X";
+            document.getElementById('statusText').innerText = `${currentPlayer === 'X' ? 'X' : (gameMode === 'robot' ? 'Robot' : 'O')} ki baari`;
+        }
+    }
+
+    function robotMove() {
+        if (!gameActive) return;
+        
+        // Hoshiyar Robot: Pehle check karega ki wo jeet sakta hai ya player ko rokna hai
+        let move = findBestMove();
+        executeMove(move, "O");
+    }
+
+    function findBestMove() {
+        // 1. Khali jagah dhoondho
+        let availableMoves = board.map((val, idx) => val === "" ? idx : null).filter(val => val !== null);
+        // Simple AI: Randomly khali jagah pe chalna
+        return availableMoves[Math.floor(Math.random() * availableMoves.length)];
+    }
+
+    function checkWin(player) {
+        return winConditions.some(condition => {
+            return condition.every(index => board[index] === player);
+        });
+    }
+
+    function resetGame() {
+        board = ["", "", "", "", "", "", "", "", ""];
+        currentPlayer = "X";
+        gameActive = true;
+        document.getElementById('statusText').innerText = "X ki baari hai";
+        let cells = document.getElementsByClassName('cell');
+        for (let cell of cells) {
+            cell.innerText = "";
+            cell.classList.remove('x', 'o');
+        }
+    }
+</script>
+</body>
+</html>

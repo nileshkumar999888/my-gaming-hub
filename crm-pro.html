@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>Nilesh CRM PRO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        body { background: #050505; color: white; font-family: 'Outfit', sans-serif; padding: 20px; }
+        .crm-box { max-width: 700px; margin: auto; background: #111; padding: 30px; border-radius: 20px; border: 1px solid #333; }
+        .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        input { background: #000; border: 1px solid #444; padding: 12px; border-radius: 8px; color: white; }
+        button { background: #00d2ff; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .client-card { border-left: 4px solid #00d2ff; background: #1a1a1a; padding: 15px; margin-top: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="crm-box">
+    <h2 style="color:#00d2ff;">CLIENT RELATIONSHIP MANAGER 🚀</h2>
+    <div class="input-row">
+        <input type="text" id="cName" placeholder="Client Name">
+        <input type="text" id="cPhone" placeholder="Phone Number">
+        <input type="date" id="cDate">
+        <button onclick="addClient()">Add Client</button>
+    </div>
+
+    <div id="clientList"></div>
+</div>
+
+<script>
+    function addClient() {
+        let name = document.getElementById('cName').value;
+        let phone = document.getElementById('cPhone').value;
+        let date = document.getElementById('cDate').value;
+
+        if(!name || !date) { alert("Details bharein!"); return; }
+
+        let list = document.getElementById('clientList');
+        let card = document.createElement('div');
+        card.className = 'client-card';
+        card.innerHTML = `
+            <strong>${name}</strong><br>
+            <small>Phone: ${phone}</small><br>
+            <small style="color:#ffcc00;">Next Follow-up: ${date}</small>
+        `;
+        list.appendChild(card);
+    }
+</script>
+</body>
+</html>

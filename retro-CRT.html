@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev Terminal | Portfolio</title>
+    <style>
+        :root {
+            --term-green: #33ff33;
+            --term-glow: rgba(51, 255, 51, 0.2);
+            --bg-color: #0a0a0a;
+        }
+
+        body, html {
+            background-color: var(--bg-color);
+            color: var(--term-green);
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+            text-shadow: 0 0 5px var(--term-green);
+        }
+
+        /* Scanline Effect */
+        body::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 2;
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+        }
+
+        /* Screen Flicker */
+        .terminal-screen {
+            padding: 20px;
+            height: calc(100vh - 40px);
+            overflow-y: auto;
+            position: relative;
+            animation: flicker 0.15s infinite;
+        }
+
+        @keyframes flicker {
+            0% { opacity: 0.98; }
+            100% { opacity: 1; }
+        }
+
+        .output-line {
+            margin-bottom: 8px;
+            white-space: pre-wrap;
+        }
+
+        .input-area {
+            display: flex;
+            margin-top: 10px;
+        }
+
+        .prompt {
+            color: var(--term-green);
+            margin-right: 10px;
+        }
+
+        #cmd-input {
+            background: transparent;
+            border: none;
+            color: var(--term-green);
+            font-family: inherit;
+            font-size: inherit;
+            outline: none;
+            flex: 1;
+            text-shadow: 0 0 5px var(--term-green);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: var(--term-green); border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="terminal-screen" id="screen">
+        <div class="output-line">SYSTEM BOOT SUCCESSFUL...</div>
+        <div class="output-line">Type 'help' to see available commands.</div>
+        
+        <div id="output-history"></div>
+
+        <div class="input-area">
+            <span class="prompt">guest@dev-machine:~$:</span>
+            <input type="text" id="cmd-input" autofocus autocomplete="off">
+        </div>
+    </div>
+
+    <script>
+        const input = document.getElementById('cmd-input');
+        const history = document.getElementById('output-history');
+        const screen = document.getElementById('screen');
+
+        const commands = {
+            'help': 'Available commands: about, projects, contact, clear, date',
+            'about': 'I am a BCA student and Developer specializing in C and Web Technologies.',
+            'projects': '1. Student Report Card (C)\n2. Focus-Flow Dashboard (Web)\n3. Project Nebula (RPG Concept)',
+            'contact': 'Email: yourname@example.com\nGithub: github.com/yourprofile',
+            'date': () => new Date().toString(),
+            'clear': 'clear'
+        };
+
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const fullCmd = input.value.toLowerCase().trim();
+                executeCommand(fullCmd);
+                input.value = '';
+            }
+        });
+
+        function executeCommand(cmd) {
+            // Create a copy of the prompt and command
+            const cmdLine = document.createElement('div');
+            cmdLine.className = 'output-line';
+            cmdLine.innerHTML = `<span style="color: #888;">guest@dev-machine:~$:</span> ${cmd}`;
+            history.appendChild(cmdLine);
+
+            if (cmd === 'clear') {
+                history.innerHTML = '';
+            } else if (commands[cmd]) {
+                const response = typeof commands[cmd] === 'function' ? commands[cmd]() : commands[cmd];
+                const resLine = document.createElement('div');
+                resLine.className = 'output-line';
+                resLine.innerText = response;
+                history.appendChild(resLine);
+            } else if (cmd !== "") {
+                const errorLine = document.createElement('div');
+                errorLine.className = 'output-line';
+                errorLine.innerText = `Command not found: ${cmd}. Type 'help' for assistance.`;
+                history.appendChild(errorLine);
+            }
+
+            screen.scrollTo(0, screen.scrollHeight);
+        }
+
+        // Keep focus on input even if user clicks elsewhere
+        document.addEventListener('click', () => input.focus());
+    </script>
+</body>
+</html>

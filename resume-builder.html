@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nilesh Smart Resume - Blank Edition 📄</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --blue: #00d2ff; --red: #ff0055; --yellow: #ffff00; --bg: #030303; }
+        body { background: var(--bg); color: white; font-family: 'Inter', sans-serif; margin: 0; padding: 20px; }
+        .container { max-width: 950px; margin: 40px auto; display: flex; gap: 25px; align-items: flex-start; }
+        
+        /* Sidebar Editor */
+        .form-section { flex: 0 0 320px; background: #111; padding: 25px; border-radius: 18px; border: 1px solid #333; border-top: 6px solid var(--blue); position: sticky; top: 20px; }
+        .form-title { color: var(--yellow); font-size: 18px; font-weight: 700; margin-bottom: 20px; text-transform: uppercase; }
+        h3 { font-size: 12px; color: #888; margin: 15px 0 5px 0; text-transform: uppercase; }
+        
+        input, textarea { width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #333; background: #000; color: white; box-sizing: border-box; font-size: 14px; }
+        input:focus, textarea:focus { border-color: var(--blue); outline: none; }
+
+        .btn-print { width: 100%; padding: 15px; background: var(--red); color: white; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; margin-top: 20px; text-transform: uppercase; transition: 0.3s; }
+        .btn-print:hover { background: var(--blue); color: black; }
+
+        /* Resume Preview */
+        .preview-section { flex: 1; background: white; color: black; padding: 45px; border-radius: 8px; min-height: 800px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .resume-header { border-bottom: 2px solid #eee; padding-bottom: 20px; margin-bottom: 25px; text-align: center; }
+        .resume-name { font-size: 28px; font-weight: 700; text-transform: uppercase; color: #111; margin-bottom: 5px; min-height: 35px; }
+        .resume-contact { font-size: 13px; color: #666; display: flex; justify-content: center; gap: 15px; }
+        
+        .section { margin-bottom: 25px; }
+        .section-title { font-weight: 700; border-bottom: 1px solid #eee; padding-bottom: 5px; margin-bottom: 10px; text-transform: uppercase; font-size: 12px; color: #00d2ff; }
+        .section-content { font-size: 14px; line-height: 1.6; color: #333; white-space: pre-line; }
+
+        @media print {
+            .form-section { display: none; }
+            .preview-section { width: 100%; border: none; box-shadow: none; padding: 0; }
+            body { background: white; padding: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="form-section">
+        <h2 class="form-title">Resume Editor</h2>
+        
+        <h3>Personal Info</h3>
+        <input type="text" id="name" placeholder="Enter Full Name" onkeyup="update()">
+        <input type="text" id="phone" placeholder="Enter Phone Number" onkeyup="update()">
+        <input type="email" id="email" placeholder="Enter Email Address" onkeyup="update()">
+        
+        <h3>Education</h3>
+        <textarea id="edu" rows="3" placeholder="College, Degree, Year..." onkeyup="update()"></textarea>
+        
+        <h3>Skills</h3>
+        <textarea id="skills" rows="3" placeholder="Technical Skills..." onkeyup="update()"></textarea>
+        
+        <h3>Experience</h3>
+        <textarea id="exp" rows="5" placeholder="Projects or Job Details..." onkeyup="update()"></textarea>
+
+        <button class="btn-print" onclick="window.print()">Save as PDF 🖨️</button>
+    </div>
+
+    <div class="preview-section">
+        <div class="resume-header">
+            <div class="resume-name" id="pName">YOUR NAME</div>
+            <div class="resume-contact">
+                <span>📞 <span id="pPhone">Contact Number</span></span>
+                <span>📧 <span id="pEmail">Email Address</span></span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Education</div>
+            <p class="section-content" id="pEdu">Your educational background will appear here...</p>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Technical Skills</div>
+            <p class="section-content" id="pSkills">Your skills list will appear here...</p>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Projects & Experience</div>
+            <p class="section-content" id="pExp">Details of your work and projects will appear here...</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function update() {
+        // Values ko fetch karna (agar khali hai toh placeholder dikhana)
+        const nameVal = document.getElementById('name').value;
+        const phoneVal = document.getElementById('phone').value;
+        const emailVal = document.getElementById('email').value;
+        const eduVal = document.getElementById('edu').value;
+        const skillsVal = document.getElementById('skills').value;
+        const expVal = document.getElementById('exp').value;
+
+        // Preview update karna
+        document.getElementById('pName').innerText = nameVal || "YOUR NAME";
+        document.getElementById('pPhone').innerText = phoneVal || "Contact Number";
+        document.getElementById('pEmail').innerText = emailVal || "Email Address";
+        document.getElementById('pEdu').innerText = eduVal || "Your educational background will appear here...";
+        document.getElementById('pSkills').innerText = skillsVal || "Your skills list will appear here...";
+        document.getElementById('pExp').innerText = expVal || "Details of your work and projects will appear here...";
+    }
+</script>
+
+</body>
+</html>

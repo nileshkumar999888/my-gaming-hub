@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>Digital Khata - Home Manager</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f7f6; display: flex; justify-content: center; padding: 20px; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        h2 { color: #2c3e50; text-align: center; }
+        input { width: 90%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; }
+        button { width: 100%; padding: 10px; background-color: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        #result { margin-top: 20px; padding: 15px; border-radius: 5px; display: none; }
+        .success { background-color: #d4edda; color: #155724; }
+        .danger { background-color: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>📊 Digital Khata</h2>
+    <input type="text" id="month" placeholder="Mahine ka naam (e.g. May)">
+    <input type="number" id="budget" placeholder="Aapka kul budget?">
+    <hr>
+    <p><b>Kharchon ki detail:</b></p>
+    <input type="number" id="food" placeholder="Khane par kharch">
+    <input type="number" id="rent" placeholder="Rent/Bijli kharch">
+    <input type="number" id="recharge" placeholder="Mobile/Internet kharch">
+    
+    <button onclick="calculate()">Report Dekhein</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function calculate() {
+        let month = document.getElementById('month').value;
+        let budget = parseFloat(document.getElementById('budget').value);
+        let food = parseFloat(document.getElementById('food').value) || 0;
+        let rent = parseFloat(document.getElementById('rent').value) || 0;
+        let recharge = parseFloat(document.getElementById('recharge').value) || 0;
+
+        let totalSpent = food + rent + recharge;
+        let savings = budget - totalSpent;
+        
+        let resultDiv = document.getElementById('result');
+        resultDiv.style.display = "block";
+
+        if (savings >= 0) {
+            resultDiv.className = "success";
+            resultDiv.innerHTML = `<h3>${month} ka Report</h3>
+                <p>Kul Kharch: ₹${totalSpent.toFixed(2)}</p>
+                <p><b>Bachat: ₹${savings.toFixed(2)} 💰</b></p>
+                <p>Shabaash! Aap budget ke andar hain.</p>`;
+        } else {
+            resultDiv.className = "danger";
+            resultDiv.innerHTML = `<h3>${month} ka Report</h3>
+                <p>Kul Kharch: ₹${totalSpent.toFixed(2)}</p>
+                <p><b>Udhaari: ₹${Math.abs(savings).toFixed(2)} ⚠️</b></p>
+                <p>Dhyan dein! Aap budget se bahar nikal gaye hain.</p>`;
+        }
+    }
+</script>
+
+</body>
+</html>

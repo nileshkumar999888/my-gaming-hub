@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>Neon Memory Challenge 🎮</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: #0f0f1a;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: center; min-height: 100vh; margin: 0;
+        }
+        h1 { font-family: 'Bebas Neue', cursive; font-size: 60px; color: #00f2ff; text-shadow: 0 0 20px #00f2ff; margin: 10px; }
+        .score { font-size: 24px; margin-bottom: 20px; color: #ffbc00; }
+        
+        /* Game Board */
+        .game-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+            background: rgba(255, 255, 255, 0.05); padding: 20px;
+            border-radius: 30px; border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        .box {
+            width: 130px; height: 130px; border-radius: 20px;
+            cursor: pointer; transition: 0.2s; opacity: 0.6;
+            border: 4px solid transparent;
+        }
+        .box:hover { transform: scale(1.05); opacity: 0.8; }
+        .box:active { transform: scale(0.95); }
+
+        /* Neon Colors */
+        .red { background: #ff4d4d; box-shadow: 0 0 15px #ff4d4d; }
+        .blue { background: #4d94ff; box-shadow: 0 0 15px #4d94ff; }
+        .green { background: #2ecc71; box-shadow: 0 0 15px #2ecc71; }
+        .yellow { background: #f1c40f; box-shadow: 0 0 15px #f1c40f; }
+
+        /* Animation when flashed */
+        .flash { opacity: 1 !important; transform: scale(1.1); border-color: white !important; }
+
+        .btn-start {
+            margin-top: 30px; padding: 15px 40px; font-size: 20px;
+            background: #00f2ff; border: none; border-radius: 50px;
+            font-family: 'Bebas Neue'; cursor: pointer; color: #000;
+        }
+        #msg { margin-top: 15px; font-weight: bold; height: 25px; }
+    </style>
+</head>
+<body>
+
+    <h1>NEON FLASH</h1>
+    <div class="score">Level: <span id="level">0</span></div>
+
+    <div class="game-grid">
+        <div class="box red" id="red" onclick="userClick('red')"></div>
+        <div class="box blue" id="blue" onclick="userClick('blue')"></div>
+        <div class="box green" id="green" onclick="userClick('green')"></div>
+        <div class="box yellow" id="yellow" onclick="userClick('yellow')"></div>
+    </div>
+
+    <div id="msg">Press Start to Play!</div>
+    <button class="btn-start" onclick="startGame()">START GAME</button>
+
+<script>
+    let gameSeq = [];
+    let userSeq = [];
+    let colors = ["red", "blue", "green", "yellow"];
+    let started = false;
+    let level = 0;
+
+    function startGame() {
+        if (!started) {
+            started = true;
+            nextLevel();
+        }
+    }
+
+    function nextLevel() {
+        userSeq = [];
+        level++;
+        document.getElementById('level').innerText = level;
+        document.getElementById('msg').innerText = "Computer ki bari...";
+        
+        let randomColor = colors[Math.floor(Math.random() * 4)];
+        gameSeq.push(randomColor);
+        
+        // Flash the sequence
+        setTimeout(() => {
+            flashBox(randomColor);
+        }, 500);
+    }
+
+    function flashBox(color) {
+        let btn = document.getElementById(color);
+        btn.classList.add("flash");
+        setTimeout(() => { btn.classList.remove("flash"); }, 400);
+    }
+
+    function userClick(color) {
+        if (!started) return;
+        
+        userSeq.push(color);
+        flashBox(color);
+        checkAnswer(userSeq.length - 1);
+    }
+
+    function checkAnswer(idx) {
+        if (userSeq[idx] === gameSeq[idx]) {
+            if (userSeq.length === gameSeq.length) {
+                document.getElementById('msg').innerText = "Sahi! Agla level...";
+                setTimeout(nextLevel, 1000);
+            }
+        } else {
+            document.getElementById('msg').innerText = "GAME OVER! Level: " + level;
+            document.body.style.backgroundColor = "red";
+            setTimeout(() => { document.body.style.backgroundColor = "#0f0f1a"; }, 200);
+            resetGame();
+        }
+    }
+
+    function resetGame() {
+        started = false;
+        gameSeq = [];
+        level = 0;
+    }
+</script>
+</body>
+</html>

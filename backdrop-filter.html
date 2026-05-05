@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus-Flow | Custom Rain Dashboard</title>
+    <style>
+        :root {
+            --glass: rgba(255, 255, 255, 0.1);
+            --border: rgba(255, 255, 255, 0.2);
+            --text: #ffffff;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f172a; /* Dark night sky color */
+            color: var(--text);
+            overflow: hidden;
+        }
+
+        /* Rain Animation */
+        .rain {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+        }
+
+        .rain::after {
+            content: "";
+            position: absolute;
+            width: 100%; height: 100%;
+            background-image: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.1) 100%);
+            background-size: 2px 100%;
+            animation: rainDrop 0.5s linear infinite;
+        }
+
+        @keyframes rainDrop {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 40px;
+            height: 90vh;
+            align-items: center;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        /* Custom Timer Style */
+        .timer-display {
+            font-size: 90px;
+            font-weight: 200;
+            margin: 10px 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        input[type="number"] {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: white;
+            padding: 8px;
+            border-radius: 5px;
+            width: 60px;
+            text-align: center;
+        }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            margin: 5px;
+            color: #0f172a;
+        }
+
+        .btn:hover { background: #fff; transform: translateY(-2px); }
+
+        .sticky-notes textarea {
+            width: 100%;
+            height: 180px;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 18px;
+            outline: none;
+            resize: none;
+            line-height: 1.6;
+        }
+
+        .music-player { grid-column: span 2; }
+        
+        audio {
+            filter: invert(100%) hue-rotate(180deg) brightness(1.5);
+            width: 80%;
+            margin-top: 15px;
+        }
+
+        h2 { font-weight: 300; text-transform: uppercase; font-size: 14px; letter-spacing: 4px; color: #cbd5e1; }
+    </style>
+</head>
+<body>
+
+    <div class="rain"></div>
+
+    <div class="container">
+        <div class="glass-card">
+            <h2>Focus Session</h2>
+            <div class="timer-display" id="timer">25:00</div>
+            
+            <div class="input-group">
+                <input type="number" id="userMinutes" value="25" min="1" max="120">
+                <button class="btn" onclick="setCustomTime()">Set Time (Mins)</button>
+            </div>
+
+            <button class="btn" style="background: #22c55e; color: white;" onclick="startTimer()">Start</button>
+            <button class="btn" style="background: #ef4444; color: white;" onclick="resetTimer()">Reset</button>
+        </div>
+
+        <div class="glass-card sticky-notes">
+            <h2>Focus Tasks</h2>
+            <textarea placeholder="1. Complete HTML Project&#10;2. Practice C Coding..."></textarea>
+        </div>
+
+        <div class="glass-card music-player">
+            <h2>Lofi Rain Beats</h2>
+            <audio controls loop>
+                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+    </div>
+
+    <script>
+        let timeLeft = 25 * 60;
+        let timerInterval;
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer').innerText = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function setCustomTime() {
+            const mins = document.getElementById('userMinutes').value;
+            if(mins > 0) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                timeLeft = mins * 60;
+                updateTimerDisplay();
+            }
+        }
+
+        function startTimer() {
+            if (timerInterval) return;
+            timerInterval = setInterval(() => {
+                if (timeLeft > 0) {
+                    timeLeft--;
+                    updateTimerDisplay();
+                } else {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    alert("Focus session complete! Time for a break.");
+                }
+            }, 1000);
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            const mins = document.getElementById('userMinutes').value;
+            timeLeft = mins * 60;
+            updateTimerDisplay();
+        }
+    </script>
+</body>
+</html>

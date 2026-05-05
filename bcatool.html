@@ -1,0 +1,60 @@
+<div id="numberConverter" class="tool-box" style="color: white;">
+    <h2 style="color:var(--yellow); font-family:'Bebas Neue'; text-shadow: 0 0 5px rgba(255,255,0,0.3);">NUMBER SYSTEM CONVERTER</h2>
+    <p style="font-size: 13px; color: #aaa; margin-bottom: 20px;">BCA Logic Special: Decimal, Binary, Octal & Hex</p>
+    
+    <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+        <input type="text" id="numInput" placeholder="Yahan number likhein..." style="flex: 2; color: white; background: #000; border: 1px solid #444; padding: 12px; border-radius: 8px;">
+        <select id="baseSelect" style="flex: 1; background: #000; color: var(--blue); border: 1px solid #444; border-radius: 8px; padding: 10px; font-weight: bold;">
+            <option value="10">Decimal</option>
+            <option value="2">Binary</option>
+            <option value="8">Octal</option>
+            <option value="16">Hexadecimal</option>
+        </select>
+    </div>
+
+    <button class="btn-action" style="background:var(--blue); color:#000; font-weight: bold; border-radius: 10px; padding: 15px; width: 100%; cursor: pointer;" onclick="convertNow()">CONVERT LOGIC ⚡</button>
+
+    <div style="margin-top: 25px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+        <div style="background:#111; padding:15px; border-radius:10px; border: 1px solid #333; border-left: 4px solid var(--yellow);">
+            <small style="color:var(--yellow); letter-spacing: 1px;">BINARY</small>
+            <div id="binRes" style="color: white; font-weight:bold; font-size:18px; margin-top:5px; word-break: break-all;">0000</div>
+        </div>
+        <div style="background:#111; padding:15px; border-radius:10px; border: 1px solid #333; border-left: 4px solid var(--red);">
+            <small style="color:var(--red); letter-spacing: 1px;">DECIMAL</small>
+            <div id="decRes" style="color: white; font-weight:bold; font-size:18px; margin-top:5px; word-break: break-all;">0</div>
+        </div>
+        <div style="background:#111; padding:15px; border-radius:10px; border: 1px solid #333; border-left: 4px solid var(--blue);">
+            <small style="color:var(--blue); letter-spacing: 1px;">OCTAL</small>
+            <div id="octRes" style="color: white; font-weight:bold; font-size:18px; margin-top:5px; word-break: break-all;">0</div>
+        </div>
+        <div style="background:#111; padding:15px; border-radius:10px; border: 1px solid #333; border-left: 4px solid #fff;">
+            <small style="color:#fff; letter-spacing: 1px;">HEXADECIMAL</small>
+            <div id="hexRes" style="color: white; font-weight:bold; font-size:18px; margin-top:5px; word-break: break-all;">0</div>
+        </div>
+    </div>
+</div>
+
+<script>
+function convertNow() {
+    const inputVal = document.getElementById('numInput').value.trim();
+    const fromBase = parseInt(document.getElementById('baseSelect').value);
+    
+    if(inputVal === "") {
+        alert("Nilesh, pehle koi number toh daaliye!");
+        return;
+    }
+
+    let decimalValue = parseInt(inputVal, fromBase);
+
+    if(isNaN(decimalValue)) {
+        alert("Galt Input! Kripya sahi number dalein.");
+        return;
+    }
+
+    // Results in White Text
+    document.getElementById('binRes').innerText = decimalValue.toString(2);
+    document.getElementById('decRes').innerText = decimalValue.toString(10);
+    document.getElementById('octRes').innerText = decimalValue.toString(8);
+    document.getElementById('hexRes').innerText = decimalValue.toString(16).toUpperCase();
+}
+</script>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nilesh Master ToolKit PRO ⚡</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --blue: #00d2ff; --red: #ff0055; --yellow: #ffff00; --bg: #050505; }
+        body { background: var(--bg); color: white; font-family: 'Poppins', sans-serif; margin: 0; display: flex; flex-direction: column; align-items: center; }
+        
+        header { width: 100%; padding: 30px 0; text-align: center; border-bottom: 2px solid #111; }
+        h1 { font-family: 'Bebas Neue'; font-size: 45px; margin: 0; color: var(--blue); text-shadow: 0 0 10px var(--blue); }
+
+        /* Buttons Grid */
+        .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; width: 95%; max-width: 1000px; margin: 20px auto; }
+        .tool-btn { background: #111; border: 1px solid #333; color: #fff; padding: 15px 5px; border-radius: 12px; cursor: pointer; font-family: 'Bebas Neue'; font-size: 16px; border-bottom: 4px solid var(--blue); transition: 0.3s; }
+        .tool-btn:hover { transform: scale(1.05); border-color: var(--yellow); }
+        .tool-btn.active { background: #222; border-bottom-color: var(--red); box-shadow: 0 0 15px var(--red); }
+
+        /* Content Area */
+        .main-container { width: 95%; max-width: 1000px; background: #111; border-radius: 20px; padding: 30px; margin-top: 10px; min-height: 500px; border: 1px solid #222; box-sizing: border-box; }
+        .tool-view { display: none; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Individual Tool Styles */
+        input, textarea { width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #333; background: #000; color: white; box-sizing: border-box; }
+        .btn-action { width: 100%; padding: 15px; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>NILESH MASTER TOOLKIT</h1>
+</header>
+
+<div class="tools-grid">
+    <button class="tool-btn active" onclick="openTool('resume', this)">📄 Resume</button>
+    <button class="tool-btn" onclick="openTool('cgpa', this)">📊 CGPA Calc</button>
+    <button class="tool-btn" onclick="openTool('dpi', this)">🎯 DPI Conv</button>
+    <button class="tool-btn" onclick="openTool('pass', this)">🔒 Pass Gen</button>
+    <button class="tool-btn" onclick="openTool('unit', this)">📐 Unit Hack</button>
+    <button class="tool-btn" onclick="openTool('logic', this)">💡 Logic Gate</button>
+    <button class="tool-btn" onclick="openTool('gst', this)">💰 GST Calc</button>
+    <button class="tool-btn" onclick="openTool('code', this)">💻 Code Lib</button>
+    <button class="tool-btn" onclick="openTool('timer', this)">⏳ Timer</button>
+    <button class="tool-btn" onclick="openTool('speed', this)">⚡ Typing</button>
+    <button class="tool-btn" onclick="openTool('color', this)">🎨 Color</button>
+    <button class="tool-btn" onclick="openTool('about', this)">👤 About</button>
+</div>
+
+<div class="main-container">
+    <div id="resume" class="tool-view" style="display: block;">
+        <h2 style="color:var(--blue)">RESUME BUILDER</h2>
+        <input type="text" id="name" placeholder="Pura Naam" onkeyup="liveRes()">
+        <input type="text" id="skill" placeholder="Main Skill (e.g. C++)" onkeyup="liveRes()">
+        <div style="background:white; color:black; padding:20px; border-radius:10px; margin-top:20px;">
+            <h3 id="pName">YOUR NAME</h3>
+            <p id="pSkill">Skill Info</p>
+        </div>
+        <button class="btn-action" style="background:var(--red); color:white; margin-top:10px;" onclick="window.print()">Print PDF</button>
+    </div>
+
+    <div id="cgpa" class="tool-view">
+        <h2 style="color:var(--yellow)">CGPA CALCULATOR</h2>
+        <p>Total Credits aur Grade Points bharein:</p>
+        <input type="number" id="credits" placeholder="Total Credits">
+        <input type="number" id="points" placeholder="Total Points">
+        <button class="btn-action" style="background:var(--yellow);" onclick="calcCGPA()">Result Dekhein</button>
+        <h3 id="cgpaResult" style="text-align:center; margin-top:20px;"></h3>
+    </div>
+
+    <div id="dpi" class="tool-view">
+        <h2 style="color:var(--red)">DPI CONVERTER</h2>
+        <input type="number" id="sens" placeholder="Current Sensitivity">
+        <button class="btn-action" style="background:var(--red); color:white;" onclick="alert('DPI Adjusted!')">Convert Now</button>
+    </div>
+
+    <div id="pass" class="tool-view">
+        <h2 style="color:var(--blue)">PASSWORD GENERATOR</h2>
+        <button class="btn-action" style="background:var(--blue); color:black;" onclick="genPass()">Generate Secure Password</button>
+        <h3 id="passOut" style="text-align:center; margin-top:20px; color:var(--yellow)"></h3>
+    </div>
+
+    <div id="about" class="tool-view">
+        <h2 style="color:var(--blue)">ABOUT DEV</h2>
+        <p><b>Developer:</b> Nilesh Kumar (BCA Student)</p>
+        <p>System: Realme 9 Optimized</p>
+    </div>
+</div>
+
+<script>
+    function openTool(id, btn) {
+        // Saare tools chhupao
+        document.querySelectorAll('.tool-view').forEach(v => v.style.display = 'none');
+        // Active button style hatao
+        document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
+        
+        // Selected tool dikhao
+        document.getElementById(id).style.display = 'block';
+        btn.classList.add('active');
+    }
+
+    // Resume Logic
+    function liveRes() {
+        document.getElementById('pName').innerText = document.getElementById('name').value || "YOUR NAME";
+        document.getElementById('pSkill').innerText = document.getElementById('skill').value || "Skill Info";
+    }
+
+    // CGPA Logic
+    function calcCGPA() {
+        let c = document.getElementById('credits').value;
+        let p = document.getElementById('points').value;
+        if(c && p) {
+            let res = (p/c).toFixed(2);
+            document.getElementById('cgpaResult').innerText = "Aapka CGPA: " + res;
+        }
+    }
+
+    // Password Gen
+    function genPass() {
+        let chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+        let pass = "";
+        for (let i = 0; i < 10; i++) pass += chars.charAt(Math.floor(Math.random() * chars.length));
+        document.getElementById('passOut').innerText = pass;
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>Professional Invoice Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        body { background: #f4f4f9; font-family: 'Outfit', sans-serif; display: flex; justify-content: center; padding: 20px; }
+        
+        .invoice-box {
+            background: white; width: 210mm; min-height: 297mm; padding: 20mm;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1); box-sizing: border-box;
+        }
+
+        .header { display: flex; justify-content: space-between; border-bottom: 2px solid #333; padding-bottom: 20px; }
+        .input-section { margin: 20px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        
+        input { padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+        .btn-print { background: #00d2ff; color: white; padding: 15px; border: none; cursor: pointer; width: 100%; font-weight: bold; }
+
+        @media print { .no-print { display: none; } .invoice-box { box-shadow: none; } }
+    </style>
+</head>
+<body>
+
+<div class="invoice-box">
+    <div class="no-print">
+        <div class="input-section">
+            <input type="text" id="clientName" placeholder="Client Name">
+            <input type="text" id="invNum" placeholder="Invoice Number">
+            <input type="text" id="prodName" placeholder="Product Name">
+            <input type="number" id="price" placeholder="Price">
+        </div>
+        <button class="btn-print" onclick="window.print()">PRINT INVOICE 🖨️</button>
+        <hr>
+    </div>
+
+    <div class="header">
+        <div><h1 id="dispClient">CLIENT NAME</h1><p>Invoice # <span id="dispInv">001</span></p></div>
+        <div style="text-align: right;"><h2>INVOICE</h2><p>Date: 21/04/2026</p></div>
+    </div>
+
+    <table style="width:100%; margin-top:30px; border-collapse: collapse;">
+        <tr style="background:#eee; text-align: left;">
+            <th style="padding:10px;">Item</th>
+            <th style="padding:10px; text-align:right;">Price</th>
+        </tr>
+        <tr>
+            <td style="padding:10px; border-bottom:1px solid #eee;" id="dispProd">Product Name</td>
+            <td style="padding:10px; border-bottom:1px solid #eee; text-align:right;" id="dispPrice">₹0.00</td>
+        </tr>
+    </table>
+    
+    <div style="margin-top:50px; text-align:right;">
+        <h3>Total: <span id="dispTotal">₹0.00</span></h3>
+    </div>
+</div>
+
+<script>
+    // Live update function
+    const inputs = ['clientName', 'invNum', 'prodName', 'price'];
+    inputs.forEach(id => {
+        document.getElementById(id).addEventListener('keyup', () => {
+            document.getElementById('dispClient').innerText = document.getElementById('clientName').value || "CLIENT NAME";
+            document.getElementById('dispInv').innerText = document.getElementById('invNum').value || "001";
+            document.getElementById('dispProd').innerText = document.getElementById('prodName').value || "Product Name";
+            document.getElementById('dispPrice').innerText = "₹" + document.getElementById('price').value;
+            document.getElementById('dispTotal').innerText = "₹" + document.getElementById('price').value;
+        });
+    });
+</script>
+
+</body>
+</html>
